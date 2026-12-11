@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f3ec;
+  --color-paper-deep: #efe9df;
+  --color-ink: #1a2542;
+  --color-ink-soft: #33406a;
+  --color-navy: #1b2a4a;
+  --color-gold: #c2a052;
+  --color-gold-soft: #d8c283;
+  --color-gold-deep: #a5843b;
+
+  --font-display: "Cormorant", Georgia, serif;
+  --font-body: "Jost", system-ui, sans-serif;
+
+  --shadow-soft: 0 20px 60px -30px rgba(26, 37, 66, 0.35);
+  --shadow-lift: 0 30px 80px -40px rgba(26, 37, 66, 0.5);
+}
+
+:root {
+  --background: #f7f3ec;
+  --foreground: #1a2542;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jost), "Jost", system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: #fff;
+}
+
+/* Thin gold frame — the signature */
+.gold-frame {
+  position: relative;
+  border: 1px solid rgba(194, 160, 82, 0.55);
+}
+.gold-frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(194, 160, 82, 0.28);
+  pointer-events: none;
+}
+
+.gold-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(194, 160, 82, 0.7),
+    transparent
+  );
+}
+
+.text-gradient-gold {
+  background: linear-gradient(120deg, #a5843b, #d8c283, #a5843b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.display {
+  font-family: var(--font-cormorant), "Cormorant", Georgia, serif;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 9px;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+.floaty-slow {
+  animation: floaty 9s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty,
+  .floaty-slow,
+  .spin-slow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
